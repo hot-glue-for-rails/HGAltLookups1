@@ -1,0 +1,19 @@
+<% if @race.errors.none? %>
+  <%= turbo_stream.replace "__races-list" + "" do %>
+  <%= render partial: "list", locals: {races: @races } %>
+
+<% end %>
+  <% end %>
+<!-- parental updated -->
+
+<!-- errors -->
+  <%= turbo_stream.replace "__race-new" do %>
+  <% if @race.errors.none? %>
+  <%= render partial: "new_button", locals: {} %>
+  <% else %>
+  <%= render partial: "new_form", locals: {race: @race} %>
+  <% end %>
+  <% end %>
+  <%= turbo_stream.replace "flash_notices" do %>
+  <%= render partial: "layouts/flash_notices", locals: {resource: @race} %>
+<% end %>

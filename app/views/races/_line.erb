@@ -1,0 +1,9 @@
+<%= turbo_frame_tag "__#{ dom_id(race) }" do  %>
+  <div class='row hg-row' data-id='<%= race.id %>' data-edit='false'>
+    <%= render partial: 'races/show', locals: { race: race } %>
+  </div>
+<% end %>
+
+
+
+

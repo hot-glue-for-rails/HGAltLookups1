@@ -1,0 +1,57 @@
+<%= turbo_frame_tag "__races-list"   do %>
+
+  <div class="container ">
+    
+      <h4>
+        RACES
+      </h4>
+    
+
+    
+    <%= render partial: "races/new_button", locals: {} %><br />
+    
+
+    
+      
+        <div class="row hg-row ">
+          <div class='col-sm-1 hg-heading-row heading--race--name' >Name</div>
+
+          
+            
+              
+              
+                <div class=" scaffold-col-heading col-sm-4 ">
+                  <strong>
+                    Race Person
+                  </strong>
+                </div>
+              
+            
+          
+
+          
+
+          <div class=' scaffold-col-heading scaffold-col-heading-buttons col-sm-1' >
+          </div>
+        </div>
+      
+      
+      <% if races.empty? %>
+    <div>
+        None
+    </div>
+      <% end %>
+      <% races.each do |race| %>
+        <%= render partial: 'races/line', locals: {race: race}
+            .merge(defined?(nested_for) ? {nested_for: nested_for} : {})
+      
+        %>
+      <% end %>
+      
+    <% if races.respond_to?(:total_pages) %><%= paginate(races) %> <% end %>
+  
+
+
+  
+  </div>
+<% end %>

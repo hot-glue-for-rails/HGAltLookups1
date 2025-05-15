@@ -1,0 +1,13 @@
+<%= turbo_frame_tag "__race_person-new" do %>
+  <h3>
+    New Race Person
+  </h3>
+  <%= form_with model:  race_person,
+         url: race_people_path, method: :post do  |f| %>
+    <%=  render partial: "race_people/form",
+locals: { race_person: race_person, f: f} %>
+
+
+<% end %>
+
+<% end %>

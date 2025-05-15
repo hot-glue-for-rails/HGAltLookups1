@@ -1,0 +1,9 @@
+
+
+<%= turbo_stream.update "__race_people-list" + "" do %>
+  <%= render partial: "list", locals: {race_people: @race_people } %>
+<% end %>
+
+<%= turbo_stream.update "flash_notices" do %>
+<%= render partial: "layouts/flash_notices", locals: {resource: @race_person} %>
+<% end %>

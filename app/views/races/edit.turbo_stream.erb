@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "__#{dom_id(@race)}" do %>
+  <%= render 'edit', locals: { race: @race } %>
+<% end %>

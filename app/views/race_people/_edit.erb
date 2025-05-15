@@ -1,0 +1,14 @@
+<%= turbo_frame_tag "__#{dom_id(race_person)}" do  %>
+<div class="cell editable" style="position: relative;">
+  <% if race_person.errors.any? %>
+  <%= render(partial: "errors", locals: {resource: race_person }) %>
+  <% end %>
+  <h2>Editing <%= race_person.to_label %></h2>
+  <%= form_with model: race_person,
+   url: race_person_path(race_person) do |f| %>
+    <%=  render partial: "race_people/form", locals: {:race_person => race_person, f: f} %>
+  
+  <% end %>
+  
+</div>
+<% end %>
