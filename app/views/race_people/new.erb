@@ -1,1 +1,1 @@
-<%= render partial: "new_form", locals: {race_person: @race_person} %>
+<%= render partial: "new_form", locals: {race_person: @race_person}.merge(@race ? {race: @race} : {}) %>

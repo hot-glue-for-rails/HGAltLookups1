@@ -1,6 +1,6 @@
 <%= turbo_frame_tag "__#{ dom_id(race_person) }" do  %>
   <div class='row hg-row' data-id='<%= race_person.id %>' data-edit='false'>
-    <%= render partial: 'race_people/show', locals: { race_person: race_person } %>
+    <%= render partial: 'race_people/show', locals: { race_person: race_person, race: race, nested_for: "race-#{race.id}" } %>
   </div>
 <% end %>
 

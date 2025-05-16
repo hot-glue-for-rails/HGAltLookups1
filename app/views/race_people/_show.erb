@@ -1,4 +1,4 @@
-
+<div class='hg-col col-sm-2 race_person--person_id'> <%= race_person.person.try(:name) || '<span class="content ">MISSING</span>'.html_safe %></div>
 
 
 
@@ -12,12 +12,12 @@
   
 
   
-    <%= form_with url: race_person_path(race_person), html: {data: {'turbo-confirm': "Are you sure you want to delete #{ race_person.to_label }?" }, style: "display: inline-block;"}, method: :delete do |f| %>
+    <%= form_with url: race_race_person_path(race,race_person), html: {data: {'turbo-confirm': "Are you sure you want to delete #{ race_person.to_label }?" }, style: "display: inline-block;"}, method: :delete do |f| %>
       <%= f.submit "Delete".html_safe,  class: "delete-race_person-button btn btn-primary btn-sm" %>
     <% end %>
   
 
   
-  <%= link_to "Edit ".html_safe, edit_race_person_path(race_person), disable_with: "Loading...", class: "edit-race_person-button btn btn-primary btn-sm" %>
+  <%= link_to "Edit ".html_safe, edit_race_race_person_path(race,race_person), disable_with: "Loading...", class: "edit-race_person-button btn btn-primary btn-sm" %>
   
 </div>

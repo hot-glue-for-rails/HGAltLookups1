@@ -1,17 +1,19 @@
 <% if @race_person.errors.none? %>
-  <%= turbo_stream.replace "__race_people-list" + "" do %>
-  <%= render partial: "list", locals: {race_people: @race_people } %>
+  <%= turbo_stream.replace "__race_people-list" + "__race-#{@race.id}" do %>
+  <%= render partial: "list", locals: {race_people: @race_people, race: @race, nested_for: '"race-#{@race.id}"'  } %>
 
 <% end %>
   <% end %>
 <!-- parental updated -->
-
+<%= turbo_stream.replace "__#{dom_id(@race)}" do %>
+    <%= render partial: "/races/line", locals: {race: @race} %>
+  <% end %>
 <!-- errors -->
   <%= turbo_stream.replace "__race_person-new" do %>
   <% if @race_person.errors.none? %>
-  <%= render partial: "new_button", locals: {} %>
+  <%= render partial: "new_button", locals: {}.merge(@race ? {race: @race} : {}) %>
   <% else %>
-  <%= render partial: "new_form", locals: {race_person: @race_person} %>
+  <%= render partial: "new_form", locals: {race_person: @race_person}.merge(@race ? {race: @race} : {}) %>
   <% end %>
   <% end %>
   <%= turbo_stream.replace "flash_notices" do %>

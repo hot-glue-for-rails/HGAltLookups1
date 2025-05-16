@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :people
-  resources :races
-  resources :race_people
+  resources :races do
+    resources :race_people
+  end
 end

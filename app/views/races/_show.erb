@@ -1,4 +1,4 @@
-<div class='hg-col col-sm-1 race--name'> <%= race.name %></div>
+<div class='hg-col col-sm-2 race--name'> <%= race.name %></div>
 
 
 
@@ -15,7 +15,7 @@
     
     <%= render partial: "race_people/list", locals: {
         race: race,
-        race_people: race.race_person
+        race_people: race.race_people
       }
       .merge({nested_for: "race-#{race.id}"})
       

@@ -1,5 +1,5 @@
 <div class="row">
-  <div class='col-md-1 cell--race--name' >  
+  <div class='col-md-2 cell--race--name' >  
     <span class='<%= "alert alert-danger" if race.errors.details.keys.include?(:name) %>'  >
         <%= f.text_field :name, value: race.name, autocomplete: 'off', size: 40, class: 'form-control', type: '' %>
        

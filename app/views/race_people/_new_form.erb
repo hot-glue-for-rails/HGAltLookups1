@@ -3,9 +3,9 @@
     New Race Person
   </h3>
   <%= form_with model:  race_person,
-         url: race_people_path, method: :post do  |f| %>
+         url: race_race_people_path(race), method: :post do  |f| %>
     <%=  render partial: "race_people/form",
-locals: { race_person: race_person, f: f} %>
+locals: { race_person: race_person, f: f}.merge(defined?(race) ? {race: race}: {}) %>
 
 
 <% end %>

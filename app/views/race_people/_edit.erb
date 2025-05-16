@@ -5,8 +5,8 @@
   <% end %>
   <h2>Editing <%= race_person.to_label %></h2>
   <%= form_with model: race_person,
-   url: race_person_path(race_person) do |f| %>
-    <%=  render partial: "race_people/form", locals: {:race_person => race_person, f: f} %>
+   url: race_race_person_path(race,race_person) do |f| %>
+    <%=  render partial: "race_people/form", locals: {:race_person => race_person, f: f}.merge(race ? {race: race} : {}) %>
   
   <% end %>
   

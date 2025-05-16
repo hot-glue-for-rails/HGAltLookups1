@@ -1,9 +1,15 @@
 <div class="row">
-
+  <div class='col-md-2 cell--race_person--person_id' >  
+    <span class='<%= "alert alert-danger" if race_person.errors.details.keys.include?(:person) %>'  >
+      <%= f.text_field :__lookup_person_email, value: @race_person.person&.email, placeholder: "email" %><br />
+      
+      <label class='text-muted small form-text' for=''>Person</label>
+    </span>
+   
+  </div>
 
   <div class="col-md-2">
-    <%= link_to "Cancel", race_people_path,  {class: "btn btn-secondary"} %>
-    <%= f.hidden_field "_________" %>
+    <%= link_to "Cancel", edit_race_path(race),  {class: "btn btn-secondary"} %>
     <%= f.submit "Save", class: "btn btn-primary pull-right" %>
   </div>
 </div>

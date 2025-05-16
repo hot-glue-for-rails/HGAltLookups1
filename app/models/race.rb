@@ -1,4 +1,4 @@
 class Race < ApplicationRecord
-  has_many :race_person
-  has_many :people, through: :race_person
+  has_many :race_people, dependent: :destroy
+  has_many :people, through: :race_people
 end

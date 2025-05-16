@@ -6,6 +6,6 @@
 
   <div class="row"> <div class="col-md-12">
   <%= render partial: 'race_people/list',
-    locals: {race_people: @race_people} %>
+    locals: {race_people: @race_people}.merge(@race ? {nested_for: "race-#{@race.id}", race: @race} : {}) %>
   </div> </div>
 </div>

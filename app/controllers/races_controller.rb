@@ -2,7 +2,7 @@
 
 class RacesController < ApplicationController
   # regenerate this controller with
-  # bin/rails generate hot_glue:scaffold Race --gd --downnest='race_person'
+  # bin/rails generate hot_glue:scaffold Race --gd --downnest='race_people' --smart-layout
 
   helper :hot_glue
   include HotGlue::ControllerHelper

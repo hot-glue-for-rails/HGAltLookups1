@@ -5,6 +5,6 @@ class RacePerson < ApplicationRecord
   belongs_to :person
 
   def to_label
-    race.name + " " + person.name
+    (race&.name || "") + " " + (person&.name || "")
   end
 end

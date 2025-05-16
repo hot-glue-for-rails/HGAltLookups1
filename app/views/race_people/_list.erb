@@ -1,26 +1,22 @@
-<%= turbo_frame_tag "__race_people-list"   do %>
+<%= turbo_frame_tag "__race_people-list" + ((('__' + nested_for) if defined?(nested_for)) || "")  do %>
 
   <div class="container ">
     
-      <h4>
-        RACE PEOPLE
-      </h4>
-    
 
     
-    <%= render partial: "race_people/new_button", locals: {} %><br />
+    <%= render partial: "race_people/new_button", locals: {}.merge(defined?(race) ? {race: race} : {}) %><br />
     
 
     
       
         <div class="row hg-row ">
-          
+          <div class='col-sm-2 hg-heading-row heading--race_person--person_id' >Person</div>
 
           
 
           
 
-          <div class=' scaffold-col-heading scaffold-col-heading-buttons col-sm-1' >
+          <div class=' scaffold-col-heading scaffold-col-heading-buttons col-sm-2' >
           </div>
         </div>
       
@@ -33,7 +29,7 @@
       <% race_people.each do |race_person| %>
         <%= render partial: 'race_people/line', locals: {race_person: race_person}
             .merge(defined?(nested_for) ? {nested_for: nested_for} : {})
-      
+            .merge(defined?(race) ? {race: race} : {})
         %>
       <% end %>
       
